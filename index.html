@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREDITIVA Tecnologia — Suporte, redes e sistemas para empresas</title>
+<meta name="description" content="Suporte técnico, redes, desenvolvimento web, consultoria em TI, segurança da informação, e-mail corporativo e nuvem privada para empresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d12;
+    --bg-raised: #10151d;
+    --panel: #131a24;
+    --panel-border: #212b38;
+    --text: #e7edf3;
+    --text-dim: #8b98a8;
+    --text-faint: #56626f;
+    --accent: #5eead4;
+    --accent-dim: #2f6b62;
+    --amber: #f5b942;
+    --red: #ef6a5f;
+    --green: #6fd67a;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --radius: 8px;
+    --maxw: 1180px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(94,234,212,0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 20%, rgba(245,185,66,0.05), transparent);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ul{ list-style:none; }
+  section{ position:relative; z-index:1; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  ::selection{ background:var(--accent); color:#04211d; }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .mono{ font-family:var(--font-mono); }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    color:var(--accent);
+    text-transform:lowercase;
+  }
+  .eyebrow::before{ content:"›"; color:var(--text-faint); }
+
+  h1,h2,h3{ font-weight:700; letter-spacing:-0.01em; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--font-mono);
+    font-size:0.92rem;
+    font-weight:500;
+    padding:13px 22px;
+    border-radius:6px;
+    border:1px solid var(--panel-border);
+    cursor:pointer;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-primary{
+    background:var(--accent);
+    color:#04211d;
+    border-color:var(--accent);
+    font-weight:700;
+  }
+  .btn-primary:hover{ background:#7ff2df; }
+  .btn-ghost{
+    background:transparent;
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(10,13,18,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-border);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:-0.02em;
+    display:flex; align-items:center;
+  }
+  .logo .cursor-blink{
+    display:inline-block;
+    width:9px; height:1.1em;
+    background:var(--accent);
+    margin-left:4px;
+    animation:blink 1.1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .nav-links{
+    display:flex; align-items:center; gap:32px;
+    font-family:var(--font-mono);
+    font-size:0.88rem;
+    color:var(--text-dim);
+  }
+  .nav-links a{ transition:color .15s ease; position:relative; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::before{ content:"$ "; color:var(--text-faint); }
+
+  .nav-actions{ display:flex; align-items:center; gap:16px; }
+  .nav-cta{ display:inline-flex; }
+
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none; border:none; cursor:pointer;
+    padding:8px;
+  }
+  .burger span{ width:22px; height:2px; background:var(--text); display:block; transition:transform .2s ease, opacity .2s ease; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:150px 0 100px;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+    width:100%;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height:1.12;
+    margin:18px 0 20px;
+  }
+  .hero h1 .accent{ color:var(--accent); }
+  .hero p.lede{
+    color:var(--text-dim);
+    font-size:1.08rem;
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px; }
+
+  .hero-meta{
+    display:flex; gap:28px;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--text-faint);
+    flex-wrap:wrap;
+  }
+  .hero-meta strong{ color:var(--text); font-weight:600; }
+
+  /* Terminal window */
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--bg-raised);
+    border-bottom:1px solid var(--panel-border);
+  }
+  .term-dot{ width:11px; height:11px; border-radius:50%; }
+  .term-dot.r{ background:#ef6a5f; }
+  .term-dot.y{ background:#f5b942; }
+  .term-dot.g{ background:#6fd67a; }
+  .term-title{
+    margin-left:8px;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--text-faint);
+  }
+  .term-body{
+    padding:24px 22px 28px;
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+    min-height:260px;
+  }
+  .term-line{ margin-bottom:10px; color:var(--text-dim); }
+  .term-line .prompt{ color:var(--accent); }
+  .term-line .path{ color:var(--amber); }
+  .term-out{ color:var(--text); white-space:pre-wrap; }
+  .term-typed{ color:var(--text); }
+  .term-caret{
+    display:inline-block; width:7px; height:1em;
+    background:var(--accent);
+    vertical-align:middle;
+    animation:blink 1s step-end infinite;
+  }
+  .term-ok{ color:var(--green); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.3rem);
+    margin-top:14px;
+  }
+  .section-head p{ color:var(--text-dim); margin-top:14px; }
+
+  section.pad{ padding:110px 0; }
+  .divider{ border-top:1px solid var(--panel-border); }
+
+  /* ---------- SERVICES ---------- */
+  .services-list-label{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-faint);
+    margin-bottom:28px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .services-list-label::after{ content:""; flex:1; height:1px; background:var(--panel-border); }
+
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--panel-border);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .service-card{
+    background:var(--bg-raised);
+    padding:30px 28px;
+    transition:background .2s ease;
+    opacity:0;
+    transform:translateY(14px);
+  }
+  .service-card.in-view{ opacity:1; transform:translateY(0); transition:opacity .5s ease, transform .5s ease, background .2s ease; }
+  .service-card:hover{ background:var(--panel); }
+  .service-cmd{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    margin-bottom:14px;
+    display:block;
+  }
+  .service-cmd::before{ content:"$ "; color:var(--text-faint); }
+  .service-card h3{
+    font-size:1.12rem;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .service-card p{
+    color:var(--text-dim);
+    font-size:0.93rem;
+  }
+
+  /* ---------- STATUS / WHY US ---------- */
+  .status-wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .status-copy p{ color:var(--text-dim); margin-top:16px; max-width:48ch; }
+  .status-copy h2{ font-size:clamp(1.6rem, 3vw, 2.2rem); margin-top:14px; }
+
+  .status-panel{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    padding:26px;
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+  }
+  .status-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:14px 0;
+    border-bottom:1px solid var(--panel-border);
+  }
+  .status-row:last-child{ border-bottom:none; }
+  .status-row .k{ color:var(--text-dim); }
+  .status-row .v{ color:var(--text); font-weight:600; }
+  .status-row .v.ok{ color:var(--green); }
+  .status-row .v.warn{ color:var(--amber); }
+  .dot-blip{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:var(--green); margin-right:8px;
+    box-shadow:0 0 0 4px rgba(111,214,122,0.15);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+  }
+  .process-step{
+    padding:24px 0 0;
+    border-top:2px solid var(--panel-border);
+  }
+  .process-step .flag{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--amber);
+    display:block;
+    margin-bottom:10px;
+  }
+  .process-step h3{ font-size:1rem; margin-bottom:8px; }
+  .process-step p{ color:var(--text-dim); font-size:0.88rem; }
+
+  /* ---------- CLIENTES ---------- */
+  .clients-top{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:56px;
+    align-items:start;
+    margin-bottom:44px;
+  }
+  .clients-copy h2{ font-size:clamp(1.6rem, 3vw, 2.2rem); margin-top:14px; }
+  .clients-copy p{ color:var(--text-dim); margin-top:14px; max-width:42ch; }
+
+  .testimonial{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-left:2px solid var(--accent);
+    border-radius:8px;
+    padding:22px 24px;
+    font-family:var(--font-mono);
+    font-size:0.88rem;
+  }
+  .testimonial .tline{ color:var(--text-faint); }
+  .testimonial .tline .hash{ color:var(--text-faint); }
+  .testimonial blockquote{
+    color:var(--text);
+    margin:10px 0 14px;
+    line-height:1.6;
+  }
+  .testimonial cite{
+    display:block;
+    font-style:normal;
+    color:var(--accent);
+  }
+  .testimonial cite span{ color:var(--text-faint); }
+
+  .clients-list-label{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-faint);
+    margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .clients-list-label::after{ content:""; flex:1; height:1px; background:var(--panel-border); }
+
+  .clients-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--panel-border);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .client-badge{
+    background:var(--bg-raised);
+    padding:22px 18px;
+    display:flex; flex-direction:column; gap:4px;
+    transition:background .2s ease;
+  }
+  .client-badge:hover{ background:var(--panel); }
+  .client-badge .name{
+    font-family:var(--font-mono);
+    font-size:0.92rem;
+    font-weight:600;
+    color:var(--text);
+  }
+  .client-badge .segment{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--text-faint);
+  }
+  .client-badge .segment::before{ content:"# "; }
+
+  .clients-note{
+    margin-top:22px;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--text-faint);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:56px;
+  }
+  .contact-info h2{ font-size:clamp(1.6rem, 3vw, 2.2rem); margin-top:14px; }
+  .contact-info p{ color:var(--text-dim); margin-top:16px; max-width:44ch; }
+
+  .contact-channels{ margin-top:32px; display:flex; flex-direction:column; gap:16px; }
+  .channel{
+    display:flex; align-items:center; gap:14px;
+    font-family:var(--font-mono);
+    font-size:0.9rem;
+  }
+  .channel .k{ color:var(--text-faint); min-width:96px; }
+  .channel .v{ color:var(--text); }
+  .channel a.v:hover{ color:var(--accent); }
+
+  .contact-form{
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:10px;
+    padding:8px;
+  }
+  .contact-form .term-bar{ border-radius:8px 8px 0 0; }
+  .form-body{ padding:22px 20px 24px; }
+  .field{ margin-bottom:18px; }
+  .field label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .field label::before{ content:"--"; color:var(--text-faint); }
+  .field input, .field textarea, .field select{
+    width:100%;
+    background:var(--bg-raised);
+    border:1px solid var(--panel-border);
+    border-radius:6px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:var(--font-sans);
+    font-size:0.94rem;
+    transition:border-color .15s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    border-color:var(--accent);
+    outline:none;
+  }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .form-submit{
+    display:flex; align-items:center; gap:16px;
+    margin-top:8px;
+  }
+  .form-feedback{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--green);
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .form-feedback.show{ opacity:1; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:44px 0 36px;
+    border-top:1px solid var(--panel-border);
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  .footer-row .mono{ color:var(--text-faint); font-size:0.8rem; }
+  .footer-links{ display:flex; gap:22px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-dim); }
+  .footer-links a:hover{ color:var(--accent); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero{ padding:130px 0 70px; }
+    .status-wrap{ grid-template-columns:1fr; }
+    .status-wrap .terminal-order{ order:2; }
+    .contact-wrap{ grid-template-columns:1fr; }
+    .process-grid{ grid-template-columns:repeat(2, 1fr); }
+    .clients-top{ grid-template-columns:1fr; }
+    .clients-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed;
+      top:68px; left:0; right:0;
+      flex-direction:column;
+      align-items:flex-start;
+      background:var(--bg-raised);
+      border-bottom:1px solid var(--panel-border);
+      padding:20px 24px 26px;
+      gap:18px;
+      transform:translateY(-130%);
+      transition:transform .25s ease;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-cta{ display:none; }
+    .burger{ display:flex; }
+    .services-grid{ grid-template-columns:1fr; }
+    .process-grid{ grid-template-columns:1fr; }
+    .clients-grid{ grid-template-columns:1fr; }
+    section.pad{ padding:76px 0; }
+    .hero-meta{ gap:18px 24px; }
+  }
+
+  @media (max-width:480px){
+    .wrap{ padding:0 18px; }
+    .hero-ctas{ flex-direction:column; align-items:stretch; }
+    .hero-ctas .btn{ justify-content:center; }
+    .term-body{ font-size:0.78rem; padding:20px 16px 24px; }
+    .footer-row{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">preditiva_<span class="cursor-blink"></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servicos">servicos</a>
+      <a href="#sobre">sobre</a>
+      <a href="#clientes">clientes</a>
+      <a href="#contato">contato</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#contato" class="btn btn-primary nav-cta">solicitar_orcamento</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">tecnologia sob controle, sem drama</span>
+        <h1>Sua empresa não pode parar. <span class="accent">Sua TI, também não.</span></h1>
+        <p class="lede">Suporte técnico, redes, sistemas web, segurança e nuvem — tudo administrado por uma equipe que resolve antes do problema virar prejuízo.</p>
+        <div class="hero-ctas">
+          <a href="#contato" class="btn btn-primary">falar_com_especialista →</a>
+          <a href="#servicos" class="btn btn-ghost">ver_servicos</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>7</strong> frentes de atuação</span>
+          <span><strong>suporte</strong> remoto e presencial</span>
+          <span><strong>empresas & pessoas</strong> físicas</span>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="false">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-title">preditiva@suporte:~</span>
+        </div>
+        <div class="term-body" id="heroTerminal">
+          <div class="term-line"><span class="prompt">preditiva</span><span class="path">@empresa</span>:~$ <span id="typedLine" class="term-typed"></span><span class="term-caret" id="typedCaret"></span></div>
+          <div id="typedOutput"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICOS -->
+  <section class="pad divider" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">o que fazemos</span>
+        <h2>Sete frentes, um único ponto de contato</h2>
+        <p>Do computador que trava até a nuvem que guarda os arquivos da empresa inteira — cada serviço abaixo resolve uma dor real do dia a dia técnico do seu negócio.</p>
+      </div>
+
+      <div class="services-list-label">ls -la /servicos</div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-cmd mono">suporte --manutencao</span>
+          <h3>Suporte Técnico e Manutenção de Computadores</h3>
+          <p>Manutenção preventiva e corretiva, configuração de periféricos e suporte a sistemas operacionais para as estações de trabalho funcionarem sem interrupção.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">rede --admin</span>
+          <h3>Gestão e Administração de Redes Corporativas</h3>
+          <p>Planejamento, implementação, monitoramento e otimização de redes locais e Wi-Fi, com alta disponibilidade, segmentação de tráfego e acesso controlado.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">dev --web</span>
+          <h3>Desenvolvimento de Sites e Sistemas Web</h3>
+          <p>Sites institucionais, sistemas web personalizados e aplicações sob medida, construídos com foco em performance, usabilidade e resultado para o negócio.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">consultoria --ti</span>
+          <h3>Consultoria em Tecnologia da Informação</h3>
+          <p>Diagnóstico técnico, mapeamento de processos e direcionamento estratégico para escolher e implementar as soluções certas para o crescimento da empresa.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">seguranca --dados</span>
+          <h3>Segurança da Informação e Proteção de Dados</h3>
+          <p>Políticas de segurança, backup automatizado, antivírus corporativo, controle de acessos e mitigação de vulnerabilidades contra ameaças e vazamentos.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">email --corporativo</span>
+          <h3>E-mail Corporativo Profissional</h3>
+          <p>Configuração e gerenciamento de e-mails com o domínio da sua empresa, infraestrutura estável, proteção contra spam e phishing e sincronização entre dispositivos.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">cloud --privada</span>
+          <h3>Nuvem Corporativa Privada</h3>
+          <p>Servidores em nuvem privada dedicada, com armazenamento centralizado, colaboração segura entre equipes e controle total sobre dados e aplicações.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-cmd mono">contato --agendar</span>
+          <h3>Não achou o que precisa?</h3>
+          <p>Fale com a gente e descreva o problema. Se for tecnologia, provavelmente resolvemos — ou indicamos quem resolve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE / STATUS -->
+  <section class="pad divider" id="sobre">
+    <div class="wrap status-wrap">
+      <div class="status-copy">
+        <span class="eyebrow">por que preditiva</span>
+        <h2>Prevenimos o problema antes de virar chamado urgente</h2>
+        <p>O nome não é por acaso: acompanhamos o ambiente técnico da sua empresa de forma contínua, para agir antes da falha — não só depois dela. Menos imprevisto, menos tempo parado, mais previsibilidade no orçamento de TI.</p>
+        <p>Atendemos empresas e pessoas físicas, com suporte remoto e visitas presenciais quando o problema exige mão na máquina.</p>
+      </div>
+
+      <div class="status-panel terminal-order">
+        <div class="status-row">
+          <span class="k mono">status_geral</span>
+          <span class="v ok mono"><span class="dot-blip"></span>operacional</span>
+        </div>
+        <div class="status-row">
+          <span class="k mono">atendimento</span>
+          <span class="v mono">remoto + presencial</span>
+        </div>
+        <div class="status-row">
+          <span class="k mono">areas_cobertas</span>
+          <span class="v mono">7 frentes de TI</span>
+        </div>
+        <div class="status-row">
+          <span class="k mono">publico</span>
+          <span class="v mono">empresas e pessoas</span>
+        </div>
+        <div class="status-row">
+          <span class="k mono">prioridade</span>
+          <span class="v warn mono">prevencao > correcao</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="pad divider" id="clientes">
+    <div class="wrap">
+      <div class="clients-top">
+        <div class="clients-copy">
+          <span class="eyebrow">quem confia na preditiva</span>
+          <h2>Empresas que já contam com a gente</h2>
+          <p>De pequenos negócios locais a empresas que dependem de infraestrutura estável para operar todos os dias.</p>
+        </div>
+
+        <div class="testimonial">
+          <div class="tline"><span class="hash">#</span> depoimento.txt</div>
+          <blockquote>"Antes a gente só chamava suporte quando algo já tinha parado. Com a preditiva, os problemas são resolvidos antes de virar prejuízo."</blockquote>
+          <cite>— Cliente atendido <span>· nome e empresa a confirmar</span></cite>
+        </div>
+      </div>
+
+      <div class="clients-list-label">ls -la /clientes</div>
+
+      <div class="clients-grid">
+        <div class="client-badge">
+          <span class="name">Empresa A</span>
+          <span class="segment">comercio_local</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa B</span>
+          <span class="segment">hotelaria</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa C</span>
+          <span class="segment">agronegocio</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa D</span>
+          <span class="segment">servicos</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa E</span>
+          <span class="segment">saude</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa F</span>
+          <span class="segment">educacao</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa G</span>
+          <span class="segment">industria</span>
+        </div>
+        <div class="client-badge">
+          <span class="name">Empresa H</span>
+          <span class="segment">imobiliaria</span>
+        </div>
+      </div>
+
+      <p class="clients-note">→ lista ilustrativa — substitua pelos nomes reais dos seus clientes (com autorização deles para uso da marca).</p>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="pad divider">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">como funciona</span>
+        <h2>Do primeiro contato à solução no ar</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="flag mono">--diagnostico</span>
+          <h3>Você descreve o problema</h3>
+          <p>Contato por telefone, e-mail ou WhatsApp. Entendemos o cenário técnico e a urgência.</p>
+        </div>
+        <div class="process-step">
+          <span class="flag mono">--plano</span>
+          <h3>Montamos o plano de ação</h3>
+          <p>Definimos escopo, prazo e se o atendimento será remoto ou presencial.</p>
+        </div>
+        <div class="process-step">
+          <span class="flag mono">--execucao</span>
+          <h3>Executamos com transparência</h3>
+          <p>Você acompanha o andamento e recebe explicações claras, sem jargão desnecessário.</p>
+        </div>
+        <div class="process-step">
+          <span class="flag mono">--acompanhamento</span>
+          <h3>Seguimos de olho</h3>
+          <p>Monitoramento contínuo para o mesmo problema não voltar a acontecer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="pad divider" id="contato">
+    <div class="wrap contact-wrap">
+      <div class="contact-info">
+        <span class="eyebrow">vamos conversar</span>
+        <h2>Peça um diagnóstico sem custo</h2>
+        <p>Conte o que está acontecendo — computador lento, rede caindo, site fora do ar ou só uma dúvida sobre o próximo passo da TI da sua empresa.</p>
+
+        <div class="contact-channels">
+          <div class="channel">
+            <span class="k">email</span>
+            <a class="v" href="mailto:contato@preditiva.com.br">contato@preditiva.com.br</a>
+          </div>
+          <div class="channel">
+            <span class="k">whatsapp</span>
+            <a class="v" href="#">(54) 9 9999-9999</a>
+          </div>
+          <div class="channel">
+            <span class="k">local</span>
+            <span class="v">São Francisco de Paula, RS</span>
+          </div>
+          <div class="channel">
+            <span class="k">horario</span>
+            <span class="v">seg–sex, 08h–18h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-title">novo_chamado.sh</span>
+        </div>
+        <form class="form-body" id="contactForm">
+          <div class="field">
+            <label for="nome">nome</label>
+            <input type="text" id="nome" name="nome" required placeholder="Seu nome ou o da empresa">
+          </div>
+          <div class="field">
+            <label for="email">email</label>
+            <input type="email" id="email" name="email" required placeholder="voce@empresa.com.br">
+          </div>
+          <div class="field">
+            <label for="servico">servico</label>
+            <select id="servico" name="servico">
+              <option>Suporte técnico e manutenção</option>
+              <option>Redes corporativas</option>
+              <option>Desenvolvimento de sites e sistemas</option>
+              <option>Consultoria em TI</option>
+              <option>Segurança da informação</option>
+              <option>E-mail corporativo</option>
+              <option>Nuvem privada</option>
+              <option>Outro / não sei ainda</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensagem">mensagem</label>
+            <textarea id="mensagem" name="mensagem" required placeholder="Descreva o que está acontecendo..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary">enviar_chamado</button>
+            <span class="form-feedback mono" id="formFeedback">✓ mensagem enviada com sucesso</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="mono">© <span id="year"></span> preditiva tecnologia — todos os direitos reservados</span>
+    <div class="footer-links">
+      <a href="#servicos">servicos</a>
+      <a href="#sobre">sobre</a>
+      <a href="#contato">contato</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Ano no footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const burger = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Efeito de digitação no terminal do hero
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const typedLine = document.getElementById('typedLine');
+  const typedCaret = document.getElementById('typedCaret');
+  const typedOutput = document.getElementById('typedOutput');
+
+  const command = 'status --preditiva';
+  const outputHTML = `
+    <div class="term-line term-out">verificando ambiente de TI...</div>
+    <div class="term-line term-out"><span class="term-ok">✓</span> suporte tecnico ......... disponivel</div>
+    <div class="term-line term-out"><span class="term-ok">✓</span> redes corporativas ...... estavel</div>
+    <div class="term-line term-out"><span class="term-ok">✓</span> seguranca de dados ...... ativa</div>
+    <div class="term-line term-out"><span class="term-ok">✓</span> nuvem privada ........... sincronizada</div>
+    <div class="term-line term-out" style="margin-top:14px; color:var(--text-dim);">→ pronto para atender sua empresa.</div>
+  `;
+
+  function typeCommand(){
+    if(reduceMotion){
+      typedLine.textContent = command;
+      typedCaret.style.display = 'none';
+      typedOutput.innerHTML = outputHTML;
+      return;
+    }
+    let i = 0;
+    const interval = setInterval(() => {
+      typedLine.textContent = command.slice(0, i + 1);
+      i++;
+      if(i === command.length){
+        clearInterval(interval);
+        setTimeout(() => {
+          typedCaret.style.display = 'none';
+          typedOutput.innerHTML = outputHTML;
+        }, 400);
+      }
+    }, 65);
+  }
+  window.addEventListener('load', typeCommand);
+
+  // Reveal dos cards de servico ao rolar
+  const cards = document.querySelectorAll('.service-card');
+  if('IntersectionObserver' in window && !reduceMotion){
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(card => observer.observe(card));
+  } else {
+    cards.forEach(card => card.classList.add('in-view'));
+  }
+
+  // Formulario de contato (front-end apenas — substitua por integracao real)
+  const form = document.getElementById('contactForm');
+  const feedback = document.getElementById('formFeedback');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    feedback.classList.add('show');
+    form.reset();
+    setTimeout(() => feedback.classList.remove('show'), 4000);
+  });
+</script>
+
+</body>
+</html>
